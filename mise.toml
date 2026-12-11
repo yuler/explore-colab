@@ -1,0 +1,16 @@
+[tools]
+gum = "latest"
+"pipx:google-colab-cli" = "latest"
+
+[tasks.whoami]
+description = "Who am I: account + compute units + sessions (add --json for JSON)"
+quiet = true
+run = '''"$(dirname "$(readlink -f "$(command -v colab)")")/python" scripts/whoami.py'''
+
+[tasks.credits]
+description = "Compute unit balance and usage rate"
+run = "colab usage"
+
+[tasks.sessions]
+description = "List active Colab sessions"
+run = "colab sessions"

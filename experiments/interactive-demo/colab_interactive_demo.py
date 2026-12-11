@@ -4,9 +4,9 @@
 Google Colab 交互式 Python 演示脚本
 1. 本地交互式：可在 VS Code / Cursor / PyCharm 的 Interactive Window 直接按 Shift+Enter 执行单元格 (# %%)；
 2. Colab CLI 远程执行：
-    colab run --gpu T4 scripts/colab_interactive_demo.py
+    colab run --gpu T4 experiments/interactive-demo/colab_interactive_demo.py
     或者：
-    colab exec -s <session_name> -f scripts/colab_interactive_demo.py
+    colab exec -s <session_name> -f experiments/interactive-demo/colab_interactive_demo.py
 """
 
 # %% [markdown]
