@@ -11,7 +11,8 @@
 ├── docs/              # 文档
 ├── experiments/       # 一个实验一个目录（脚本）
 │   ├── paper-boat/        # 折纸船视频：check_deps / render / preview
-│   └── interactive-demo/  # colab exec / colab run 演示脚本
+│   ├── interactive-demo/  # colab exec / colab run 演示脚本
+│   └── minimax-h3/        # MiniMax H3 批处理 runner（job.json -> Colab headless ComfyUI）
 ├── notebooks/         # 只放 .ipynb（演示 notebook、执行记录）
 ├── outputs/           # 下载回来的产物，如 mp4（不进 git）
 └── scripts/           # 工具脚本，如 whoami.py（供 mise 调用）

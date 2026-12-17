@@ -1,0 +1,26 @@
+{
+  "gpu": "L4",
+  "session": "h3-batch",
+  "defaults": {
+    "width": 960,
+    "height": 544,
+    "length": 124,
+    "steps": 8,
+    "fps": 24.0
+  },
+  "shots": [
+    {
+      "id": "shot01_t2v",
+      "mode": "t2v",
+      "seed": 1024,
+      "prompt": "A small folded white paper boat drifting gently down a sunlit forest stream. Clear ripples reflect warm afternoon light and swaying green leaves. Soft water babbling and distant birdsong, cinematic handheld macro shot, natural depth of field."
+    },
+    {
+      "id": "shot02_i2v",
+      "mode": "i2v",
+      "ref_image": "refs/sample_ref.png",
+      "seed": 2048,
+      "prompt": "Slow cinematic push-in on the glowing orange lantern character standing by a rain-slicked cobblestone alley at dusk. Warm lantern light flickers softly on wet stones, gentle rain ambiance and subtle distant wind chime, smooth natural motion."
+    }
+  ]
+}
