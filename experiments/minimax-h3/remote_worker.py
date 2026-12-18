@@ -79,8 +79,8 @@ def ensure_comfyui() -> float:
     return elapsed
 
 
-def download_weights(cuda_version: str) -> tuple[dict[str, str], float]:
-    """Download official Comfy-Org/MiniMax-H3 FL2VA quantized weights to /content/ComfyUI/models."""
+def download_weights(cuda_version: str, modes: set[str]) -> tuple[dict[str, str], float]:
+    """Download official Comfy-Org/MiniMax-H3 quantized weights needed by job modes."""
     t0 = time.time()
     os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
     from huggingface_hub import hf_hub_download
@@ -88,21 +88,29 @@ def download_weights(cuda_version: str) -> tuple[dict[str, str], float]:
     use_int8 = cuda_version.startswith("13.")
     variant = "int8_convrot" if use_int8 else "fp8_scaled"
     vae_file = "minimax_h3_video_vae_int8_convrot.safetensors" if use_int8 else "minimax_h3_video_vae_fp16.safetensors"
-    unet_file = f"minimax_h3_fl2va_pruned_{variant}.safetensors"
     clip_file = "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
     audio_vae_file = "minimax_h3_audio_vae_fp32.safetensors"
-    lora_file = "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
 
-    files = [
-        ("diffusion_models", unet_file),
+    need_fl2va = bool(modes - {"ref2va"}) or not modes
+    need_ref2va = "ref2va" in modes
+
+    fl2va_unet = f"minimax_h3_fl2va_pruned_{variant}.safetensors"
+    fl2va_lora = "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors"
+    ref2va_unet = f"minimax_h3_ref2va_pruned_{variant}.safetensors"
+    ref2va_lora = "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors"
+
+    files: list[tuple[str, str]] = [
         ("text_encoders", clip_file),
         ("vae", vae_file),
         ("vae", audio_vae_file),
-        ("loras", lora_file),
     ]
+    if need_fl2va:
+        files.extend([("diffusion_models", fl2va_unet), ("loras", fl2va_lora)])
+    if need_ref2va:
+        files.extend([("diffusion_models", ref2va_unet), ("loras", ref2va_lora)])
 
     models_root = COMFY_ROOT / "models"
-    print(f"[weights] Variant={variant} (CUDA {cuda_version}), downloading to {models_root}...", flush=True)
+    print(f"[weights] Variant={variant} (CUDA {cuda_version}), modes={sorted(modes)}, downloading to {models_root}...", flush=True)
 
     for subdir, filename in files:
         target = models_root / subdir / filename
@@ -121,14 +129,16 @@ def download_weights(cuda_version: str) -> tuple[dict[str, str], float]:
 
     active = {
         "variant": variant,
-        "unet": unet_file,
+        "unet": fl2va_unet,
+        "lora": fl2va_lora,
+        "ref2va_unet": ref2va_unet,
+        "ref2va_lora": ref2va_lora,
         "clip": clip_file,
         "video_vae": vae_file,
         "audio_vae": audio_vae_file,
-        "lora": lora_file,
     }
     elapsed = round(time.time() - t0, 1)
-    print(f"[weights] All 5 weight files ready in {elapsed}s", flush=True)
+    print(f"[weights] All {len(files)} weight files ready in {elapsed}s", flush=True)
     return active, elapsed
 
 
@@ -183,18 +193,22 @@ def align_frames(length: int) -> int:
 
 
 def build_workflow(shot: dict[str, Any], defaults: dict[str, Any], weights: dict[str, str]) -> dict[str, Any]:
+    mode = shot.get("mode", "t2v").lower()
     width = int(shot.get("width", defaults.get("width", 960)))
     height = int(shot.get("height", defaults.get("height", 544)))
     length = align_frames(int(shot.get("length", defaults.get("length", 124))))
-    steps = int(shot.get("steps", defaults.get("steps", 8)))
+    default_steps = 4 if mode == "ref2va" else 8
+    steps = int(shot.get("steps", defaults.get("steps", default_steps)))
     fps = float(shot.get("fps", defaults.get("fps", 24.0)))
     seed = int(shot.get("seed", 1024))
     shot_id = shot["id"]
-    mode = shot.get("mode", "t2v").lower()
+
+    unet_name = weights["ref2va_unet"] if mode == "ref2va" else weights["unet"]
+    lora_name = weights["ref2va_lora"] if mode == "ref2va" else weights["lora"]
 
     wf: dict[str, Any] = {
         "1": {
-            "inputs": {"unet_name": weights["unet"], "weight_dtype": "default"},
+            "inputs": {"unet_name": unet_name, "weight_dtype": "default"},
             "class_type": "UNETLoader",
         },
         "2": {
@@ -211,7 +225,7 @@ def build_workflow(shot: dict[str, Any], defaults: dict[str, Any], weights: dict
         },
         "10": {
             "inputs": {
-                "lora_name": weights["lora"],
+                "lora_name": lora_name,
                 "strength_model": 1.0,
                 "model": ["1", 0],
             },
@@ -295,8 +309,36 @@ def build_workflow(shot: dict[str, Any], defaults: dict[str, Any], weights: dict
             "class_type": "LoadImage",
         }
         wf["6"]["inputs"]["first_frame"] = ["20", 0]
+    elif mode == "ref2va":
+        ref_names = shot.get("remote_ref_names", [])
+        if not ref_names:
+            raise ValueError(f"Shot '{shot_id}' has mode=ref2va but no remote_ref_names.")
+        wf["6"] = {
+            "inputs": {
+                "prompt": shot["prompt"],
+                "width": width,
+                "height": height,
+                "length": length,
+                "ref_image_size": shot.get("ref_image_size", defaults.get("ref_image_size", "match")),
+                "clip": ["2", 0],
+                "vae": ["4", 0],
+                "audio_vae": ["11", 0],
+            },
+            "class_type": "MiniMaxH3ReferenceToVideo",
+        }
+        for idx, ref_name in enumerate(ref_names):
+            src = JOB_DIR / "refs" / ref_name
+            dst = COMFY_ROOT / "input" / ref_name
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+            node_id = str(20 + idx)
+            wf[node_id] = {
+                "inputs": {"image": ref_name, "upload": "image"},
+                "class_type": "LoadImage",
+            }
+            wf["6"]["inputs"][f"ref_images.ref_image_{idx}"] = [node_id, 0]
     elif mode != "t2v":
-        raise ValueError(f"Unsupported mode '{mode}' for shot '{shot_id}' (supported: t2v, i2v).")
+        raise ValueError(f"Unsupported mode '{mode}' for shot '{shot_id}' (supported: t2v, i2v, ref2va).")
 
     return wf
 
@@ -369,9 +411,11 @@ def run_shot(shot: dict[str, Any], defaults: dict[str, Any], weights: dict[str, 
 
 def cmd_setup() -> None:
     t0 = time.time()
+    job = json.loads(JOB_FILE.read_text(encoding="utf-8"))
+    modes = {s.get("mode", "t2v").lower() for s in job.get("shots", [])}
     gpu_info = check_gpu()
     setup_sec = ensure_comfyui()
-    weights, download_sec = download_weights(gpu_info["cuda_version"])
+    weights, download_sec = download_weights(gpu_info["cuda_version"], modes)
     server_sec = ensure_comfyui_server()
 
     state = {

@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import subprocess
 import sys
@@ -153,7 +154,7 @@ def get_usage(retries: int = 3) -> dict[str, Any]:
                 "active_assignments": int(extract(r"assignments:\s*(\d+)") or 0),
                 "raw": text,
             }
-        except subprocess.CalledProcessError as exc:
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             last_err = exc
             if attempt < retries:
                 print(f"[warn] colab usage failed (attempt {attempt}/{retries}), retrying...", flush=True)
@@ -164,19 +165,36 @@ def get_usage(retries: int = 3) -> dict[str, Any]:
 def prepare_remote_job(job_path: Path) -> tuple[dict[str, Any], list[tuple[Path, str]]]:
     job = json.loads(job_path.read_text(encoding="utf-8"))
     uploads: list[tuple[Path, str]] = []
+    uploaded_remote: set[str] = set()
     job_base = job_path.parent
 
+    def register_ref(ref_rel: str, remote_name: str) -> str:
+        ref_local = (job_base / ref_rel).resolve()
+        if not ref_local.is_file():
+            raise FileNotFoundError(f"Reference image not found: {ref_local}")
+        remote_path = f"{REMOTE_JOB_DIR}/refs/{remote_name}"
+        if remote_path not in uploaded_remote:
+            uploaded_remote.add(remote_path)
+            uploads.append((ref_local, remote_path))
+        return remote_name
+
     for shot in job.get("shots", []):
-        if shot.get("mode", "t2v").lower() == "i2v":
+        mode = shot.get("mode", "t2v").lower()
+        if mode == "i2v":
             ref_rel = shot.get("ref_image")
             if not ref_rel:
                 raise ValueError(f"Shot '{shot['id']}' has mode=i2v but no 'ref_image'.")
             ref_local = (job_base / ref_rel).resolve()
-            if not ref_local.is_file():
-                raise FileNotFoundError(f"Reference image not found: {ref_local}")
-            remote_name = f"{shot['id']}_{ref_local.name}"
-            shot["remote_ref_name"] = remote_name
-            uploads.append((ref_local, f"{REMOTE_JOB_DIR}/refs/{remote_name}"))
+            shot["remote_ref_name"] = register_ref(ref_rel, f"{shot['id']}_{ref_local.name}")
+        elif mode == "ref2va":
+            ref_rels = shot.get("ref_images", [])
+            if not ref_rels:
+                raise ValueError(f"Shot '{shot['id']}' has mode=ref2va but no 'ref_images'.")
+            remote_names: list[str] = []
+            for idx, ref_rel in enumerate(ref_rels):
+                ref_local = (job_base / ref_rel).resolve()
+                remote_names.append(register_ref(ref_rel, f"shared_{ref_local.name}"))
+            shot["remote_ref_names"] = remote_names
 
     return job, uploads
 
@@ -185,7 +203,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run a MiniMax H3 job.json batch on Google Colab.")
     parser.add_argument("job", type=Path, help="Path to job.json")
     parser.add_argument("--out-dir", type=Path, default=None, help="Override local output directory")
-    parser.add_argument("--gpu", type=str, default=None, help="Override GPU type from job.json (e.g. L4, A100, G4)")
+    parser.add_argument(
+        "--gpu",
+        type=str,
+        default=None,
+        help="GPU type or comma-separated fallback list (e.g. A100,L4,G4). Overrides H3_GPU env and job.json.",
+    )
     parser.add_argument("--reuse-session", action="store_true", help="Reuse an already-allocated session instead of calling colab new")
     parser.add_argument("--keep-session", action="store_true", help="Do not stop Colab session on exit (for debugging)")
     args = parser.parse_args()
@@ -193,7 +216,9 @@ def main() -> None:
     job_path = args.job.resolve()
     job, ref_uploads = prepare_remote_job(job_path)
 
-    gpu = args.gpu or job.get("gpu", "L4")
+    gpu_spec = args.gpu or os.environ.get("H3_GPU") or job.get("gpu") or "L4,A100,G4"
+    gpu_candidates = [g.strip() for g in str(gpu_spec).split(",") if g.strip()]
+    gpu = gpu_candidates[0]
     session = job.get("session", "h3-batch")
     run_id = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir = (args.out_dir or (REPO_ROOT / "outputs" / "minimax-h3" / run_id)).resolve()
@@ -231,7 +256,18 @@ def main() -> None:
 
     try:
         if not args.reuse_session:
-            run_cmd(["colab", "new", "-s", session, "--gpu", gpu])
+            last_alloc_err: Exception | None = None
+            for cand in gpu_candidates:
+                try:
+                    run_cmd(["colab", "new", "-s", session, "--gpu", cand])
+                    gpu = cand
+                    last_alloc_err = None
+                    break
+                except subprocess.CalledProcessError as exc:
+                    last_alloc_err = exc
+                    print(f"[warn] Failed to allocate {cand}, trying next GPU if available...", flush=True)
+            if last_alloc_err is not None:
+                raise last_alloc_err
         allocated = True
 
         # Ensure remote directories exist before uploading

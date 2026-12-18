@@ -1,0 +1,44 @@
+{
+  "gpu": "L4",
+  "session": "h3-ref2va-pilot",
+  "defaults": {
+    "width": 960,
+    "height": 544,
+    "steps": 4,
+    "fps": 24.0,
+    "ref_image_size": "match"
+  },
+  "shots": [
+    {
+      "id": "r2v_01_run_to_tree",
+      "mode": "ref2va",
+      "length": 73,
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 6101,
+      "prompt": "2D 国漫搞笑 Q 版动画，夜色路灯下的街道。中景跟拍镜头快速推进：<Picture 1> 捂着嘴踉踉跄跄冲向路边一棵大树，一把死死抱住树干，镜头迅速推近到他的脸部特写，他脸色瞬间发绿、双眼瞪圆转起螺旋圈。脚步急促摩擦声与漫画刹车音效，<Picture 1> 憋着气用中文惊慌喊出：「不行了！树哥救我！」无背景音乐。"
+    },
+    {
+      "id": "r2v_02_yanglin_sneak",
+      "mode": "ref2va",
+      "length": 73,
+      "ref_images": [
+        "refs/char_yanglin.png"
+      ],
+      "seed": 6102,
+      "prompt": "2D 国漫搞笑 Q 版动画，反打中近景，镜头从夜色灌木丛后快速横移拉出并微微前推：<Picture 1> 猫着腰鬼鬼祟祟探出身子，双肩憋笑到剧烈耸动，双手高举手机对准镜头外一顿狂按，手机屏幕连爆白色漫画闪光特效。清脆密集的手机快门咔嚓咔嚓连拍声，<Picture 1> 压低嗓子憋着笑用中文说：「哈哈别动！这个角度太绝了！」无背景音乐。"
+    },
+    {
+      "id": "r2v_03_rainbow_burst",
+      "mode": "ref2va",
+      "length": 90,
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 6103,
+      "prompt": "2D 国漫搞笑 Q 版动画，低角度仰拍并急剧推近，镜头带喜剧震动：夜色路灯下，前景 <Picture 1> 死死抱住大树剧烈发抖，张大嘴持续喷出绚丽闪烁的二次元七彩彩虹瀑布和可爱马赛克方块，大树惊恐抖落树叶；后景 <Picture 2> 举着手机笑到弯腰跺脚。滑稽漫画瀑布哗啦声与气泡音效，<Picture 2> 放声大笑用中文喊：「野哥！你这是开启彩虹喷泉了！」无背景音乐。"
+    }
+  ]
+}
