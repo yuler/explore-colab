@@ -1,0 +1,48 @@
+{
+  "gpu": "L4",
+  "session": "h3-rainy-night",
+  "defaults": {
+    "width": 960,
+    "height": 544,
+    "length": 124,
+    "steps": 8,
+    "fps": 24.0
+  },
+  "shots": [
+    {
+      "id": "shot01_rain_street",
+      "mode": "i2v",
+      "ref_image": "refs/shot1.jpeg",
+      "seed": 3101,
+      "prompt": "Slow cinematic tracking shot following the young woman in a beige trench coat walking gently down the rain-soaked alley under her clear umbrella toward the warm glowing corner cafe. Raindrops fall steadily and ripple on wet pavement reflecting amber lights. Soft steady rain ambiance, raindrops tapping on the umbrella, gentle footsteps on wet stone, and a quiet tender piano intro."
+    },
+    {
+      "id": "shot02_cafe_door",
+      "mode": "i2v",
+      "ref_image": "refs/shot2.jpeg",
+      "seed": 3102,
+      "prompt": "Smooth slow push-in from inside the cozy wooden cafe as the woman holding her closed clear umbrella pushes the glass wooden door open and steps into the warm golden tungsten light. The small brass bell above the door sways softly. Sound of a crisp warm brass door chime ringing softly, door closing gently, and the outdoor rain turning muffled and cozy."
+    },
+    {
+      "id": "shot03_coffee_steam",
+      "mode": "i2v",
+      "ref_image": "refs/shot3.jpeg",
+      "seed": 3103,
+      "prompt": "Ultra-slow horizontal pan across the warm dark wooden counter focusing on the speckled ceramic mug of hot latte with heart art. Delicate curls of white steam rise gracefully in the golden lamp light while raindrops slide slowly down the blurred window behind. Faint espresso steam hiss fading out, cozy quiet cafe ambiance, and warm peaceful late-night piano music."
+    },
+    {
+      "id": "shot04_window_seat",
+      "mode": "i2v",
+      "ref_image": "refs/shot4.jpeg",
+      "seed": 3104,
+      "prompt": "Gentle cinematic push-in on the young woman sitting by the rain-streaked cafe window. She holds the warm ceramic latte mug near her lips with both hands, takes a small soothing sip, and relaxes with a soft gentle smile as warm brass lamp light glows on her face. Soft rain tapping on the windowpane; she speaks softly in a warm, gentle Mandarin Chinese voice: \"下了一整天的雨，终于有地方躲一躲了。\""
+    },
+    {
+      "id": "shot05_night_window",
+      "mode": "i2v",
+      "ref_image": "refs/shot5.jpeg",
+      "seed": 3105,
+      "prompt": "Slow poetic camera pull-back from outside the rain-streaked wooden cafe window into the quiet night alley. Raindrops fall steadily and glide down the glass while the warm golden interior frames her peacefully seated at the window holding her mug. Gentle steady outdoor rain, soft warm Mandarin Chinese voiceover whispering tenderly: \"今晚，好像也没那么累了。\" followed by a delicate fading piano chord."
+    }
+  ]
+}
