@@ -21,6 +21,7 @@
 ## 文档
 
 - [overview.md](docs/overview.md)：两条路径怎么选，以及后续探索
+- [minimax-h3-roadmap.md](docs/minimax-h3-roadmap.md)：MiniMax H3 Demo 实测总结与下一步探索计划
 - [colab-cli.md](docs/colab-cli.md)：Colab CLI 安装、鉴权、常用命令
 - [github-roundtrip.md](docs/github-roundtrip.md)：GitHub 双向联动（手动路径）
 - [api-and-mcp.md](docs/api-and-mcp.md)：REST API 与 MCP

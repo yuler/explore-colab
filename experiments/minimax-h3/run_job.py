@@ -40,18 +40,27 @@ def run_cmd(cmd: list[str], *, check: bool = True, capture: bool = False) -> sub
     )
 
 
-def get_usage() -> dict[str, Any]:
-    proc = run_cmd(["colab", "usage"], capture=True)
-    text = proc.stdout.strip()
-    def extract(pat: str) -> float | None:
-        m = re.search(pat, text)
-        return float(m.group(1)) if m else None
-    return {
-        "balance": extract(r"balance:\s*([\d.]+)"),
-        "rate_per_hour": extract(r"rate:\s*([\d.]+)"),
-        "active_assignments": int(extract(r"assignments:\s*(\d+)") or 0),
-        "raw": text,
-    }
+def get_usage(retries: int = 3) -> dict[str, Any]:
+    last_err: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            proc = run_cmd(["colab", "usage"], capture=True)
+            text = proc.stdout.strip()
+            def extract(pat: str) -> float | None:
+                m = re.search(pat, text)
+                return float(m.group(1)) if m else None
+            return {
+                "balance": extract(r"balance:\s*([\d.]+)"),
+                "rate_per_hour": extract(r"rate:\s*([\d.]+)"),
+                "active_assignments": int(extract(r"assignments:\s*(\d+)") or 0),
+                "raw": text,
+            }
+        except subprocess.CalledProcessError as exc:
+            last_err = exc
+            if attempt < retries:
+                print(f"[warn] colab usage failed (attempt {attempt}/{retries}), retrying...", flush=True)
+                time.sleep(2)
+    raise last_err  # type: ignore[misc]
 
 
 def prepare_remote_job(job_path: Path) -> tuple[dict[str, Any], list[tuple[Path, str]]]:
@@ -78,6 +87,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run a MiniMax H3 job.json batch on Google Colab.")
     parser.add_argument("job", type=Path, help="Path to job.json")
     parser.add_argument("--out-dir", type=Path, default=None, help="Override local output directory")
+    parser.add_argument("--reuse-session", action="store_true", help="Reuse an already-allocated session instead of calling colab new")
     parser.add_argument("--keep-session", action="store_true", help="Do not stop Colab session on exit (for debugging)")
     args = parser.parse_args()
 
@@ -99,7 +109,8 @@ def main() -> None:
     error_msg: str | None = None
 
     try:
-        run_cmd(["colab", "new", "-s", session, "--gpu", gpu])
+        if not args.reuse_session:
+            run_cmd(["colab", "new", "-s", session, "--gpu", gpu])
         allocated = True
 
         # Ensure remote directories exist before uploading
@@ -118,16 +129,25 @@ def main() -> None:
         for local_ref, remote_ref in ref_uploads:
             run_cmd(["colab", "upload", "-s", session, str(local_ref), remote_ref])
 
-        run_cmd(["colab", "exec", "-s", session, "-f", str(REMOTE_WORKER)])
+        # Phase 1: Setup ComfyUI + download weights + start server
+        run_cmd(["colab", "exec", "-s", session, "--timeout", "1800", "--env", "H3_ACTION=setup", "-f", str(REMOTE_WORKER)])
 
-        # Download remote metrics and rendered MP4s
+        # Phase 2: Render one shot per exec call and download MP4 immediately
+        for shot in job.get("shots", []):
+            shot_id = shot["id"]
+            run_cmd([
+                "colab", "exec", "-s", session,
+                "--timeout", "1800",
+                "--env", "H3_ACTION=render",
+                "--env", f"H3_SHOT_ID={shot_id}",
+                "-f", str(REMOTE_WORKER),
+            ])
+            fname = f"{shot_id}.mp4"
+            run_cmd(["colab", "download", "-s", session, f"{REMOTE_JOB_DIR}/out/{fname}", str(out_dir / fname)])
+
         local_remote_metrics = out_dir / "remote_metrics.json"
         run_cmd(["colab", "download", "-s", session, f"{REMOTE_JOB_DIR}/remote_metrics.json", str(local_remote_metrics)])
         remote_metrics = json.loads(local_remote_metrics.read_text(encoding="utf-8"))
-
-        for shot in remote_metrics.get("shots", []):
-            fname = shot["output_file"]
-            run_cmd(["colab", "download", "-s", session, f"{REMOTE_JOB_DIR}/out/{fname}", str(out_dir / fname)])
 
     except Exception as exc:
         error_msg = f"{type(exc).__name__}: {exc}"

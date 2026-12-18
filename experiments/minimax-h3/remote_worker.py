@@ -367,36 +367,56 @@ def run_shot(shot: dict[str, Any], defaults: dict[str, Any], weights: dict[str, 
     raise TimeoutError(f"Shot {shot_id} timed out after {timeout_sec}s.")
 
 
-def main() -> None:
-    t_all = time.time()
-    job = json.loads(JOB_FILE.read_text(encoding="utf-8"))
-    defaults = job.get("defaults", {})
-    shots = job.get("shots", [])
-    if not shots:
-        raise ValueError("job.json has no shots.")
-
+def cmd_setup() -> None:
+    t0 = time.time()
     gpu_info = check_gpu()
     setup_sec = ensure_comfyui()
     weights, download_sec = download_weights(gpu_info["cuda_version"])
     server_sec = ensure_comfyui_server()
 
-    shot_results = []
-    for shot in shots:
-        shot_results.append(run_shot(shot, defaults, weights))
-
-    metrics = {
+    state = {
         "gpu": gpu_info,
         "weights": weights,
         "timings_sec": {
             "setup_comfyui": setup_sec,
             "download_weights": download_sec,
             "start_server": server_sec,
-            "total_remote": round(time.time() - t_all, 1),
+            "total_setup": round(time.time() - t0, 1),
         },
-        "shots": shot_results,
+        "shots": [],
     }
-    METRICS_FILE.write_text(json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"\n[done] All {len(shot_results)} shots completed in {metrics['timings_sec']['total_remote']}s.", flush=True)
+    METRICS_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"\n[setup] Ready for shots (total {state['timings_sec']['total_setup']}s).", flush=True)
+
+
+def cmd_render(shot_id: str) -> None:
+    job = json.loads(JOB_FILE.read_text(encoding="utf-8"))
+    state = json.loads(METRICS_FILE.read_text(encoding="utf-8"))
+    defaults = job.get("defaults", {})
+    shots = {s["id"]: s for s in job.get("shots", [])}
+    if shot_id not in shots:
+        raise ValueError(f"Unknown shot_id '{shot_id}'. Available: {list(shots)}")
+
+    ensure_comfyui_server()
+    result = run_shot(shots[shot_id], defaults, state["weights"])
+    state.setdefault("shots", []).append(result)
+    METRICS_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main() -> None:
+    mode = os.environ.get("H3_ACTION", "all")
+    if mode == "setup":
+        cmd_setup()
+    elif mode == "render":
+        shot_id = os.environ.get("H3_SHOT_ID", "")
+        if not shot_id:
+            raise ValueError("H3_ACTION=render requires H3_SHOT_ID env var.")
+        cmd_render(shot_id)
+    else:
+        cmd_setup()
+        job = json.loads(JOB_FILE.read_text(encoding="utf-8"))
+        for shot in job.get("shots", []):
+            cmd_render(shot["id"])
 
 
 if __name__ == "__main__":
