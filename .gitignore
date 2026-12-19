@@ -1,24 +1,39 @@
-# Byte-compiled / optimized / DLL files
+# Mac
+.DS_Store
+
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
-
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-*/.ipynb_checkpoints/*
-
-# Virtual environments
 .venv/
 env/
 venv/
 ENV/
 
-# Output and logs
-*.log
-runs/
-outputs/
-.cache/
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
 
-# Local configuration & environment variables
+# Node.js
+node_modules/
+dist/
+
+# Editor
+.idea/
+
+# Logs and caches
+*.log
+*.logs
+.cache/
+runs/
+
+# Outputs
+outputs/
+
+# Envs
 .env
 .env.local
+.env.*.local
+
+# Agent worktrees
+.worktree/
