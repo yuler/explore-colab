@@ -2,6 +2,8 @@
 
 > 状态：**Demo 已跑通（2026-12-18）** — 已在 Google Colab L4 上走通「本地 `job.json` → `colab` CLI → 远程无头 ComfyUI → 逐镜拉回有声 MP4 → 自动 `colab stop`」完整闭环。
 
+按镜选型（t2v / i2v / ref2va 混用、烧字幕坑）：见 [`minimax-h3-mode-mixing.md`](./minimax-h3-mode-mixing.md)。
+
 ---
 
 ## 1. 当前已跑通的成果
@@ -55,7 +57,7 @@
 
 1. **高质量首帧 I2V 实测**：替换当前的极简色块测试图 `refs/sample_ref.png`，换成真实的商品图、场景图或角色图，评估首帧锁定效果、运动自然度与音画同步。
 2. **多参考图 / 角色一致性（Ref2VA）**：在 `remote_worker.py` 中扩展 `mode: "ref2va"`，接入官方 `minimax_h3_ref2va_pruned_*` 主干与 `ref2v_turbo_4step` LoRA，测试给多张参考物（`<Picture 1>`、`<Picture 2>` 等角色/道具/场景参考图）时的主体一致性。
-3. **首尾帧转场（FLF2V）与多镜串联（可选）**：基于已有 `fl2va` 权重测试 `first_frame + last_frame` 转场，验证连续分镜拼接效果。
+3. **首尾帧转场（FLF2V）与多镜串联（可选）**：基于已有 `fl2va` 权重测试 `first_frame + last_frame` 转场，验证连续分镜拼接效果。选型原则见 [`minimax-h3-mode-mixing.md`](./minimax-h3-mode-mixing.md)。
 
 ### 阶段 C：判断是否演进为「画板 + 多适配器」工具
 

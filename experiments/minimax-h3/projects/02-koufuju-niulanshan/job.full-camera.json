@@ -1,0 +1,281 @@
+{
+  "gpu": "A100,L4,G4",
+  "session": "h3-koufuju-full-camera",
+  "defaults": {
+    "width": 960,
+    "height": 544,
+    "length": 124,
+    "steps": 4,
+    "fps": 24.0,
+    "ref_image_size": "match"
+  },
+  "shots": [
+    {
+      "id": "shot01_koufuju_gate",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5101,
+      "prompt": "2D 国漫搞笑 Q 版动画，远景仰拍开场：镜头先钉住红底金字「口福居」灯箱招牌，再沿招牌轴线缓慢向前推进并略微下压，五位 Q 版男生从画面深处一字排开大步走出——<Picture 1> 亮橙卫衣、<Picture 2> 藏青夹克、<Picture 3> 黑框眼镜、<Picture 4> 亮黄外套、<Picture 5> 浅灰牛仔，衣角被夜风掀起、金色漫画闪光与速度线随步伐节奏一闪一闪，气势像动作大片片头。伴随冬夜街头微风与整齐迈步音效，冷面搞笑男旁白中文说：「那年冬天，五个年轻人以为这只是一顿普通晚饭。」无背景音乐。"
+    },
+    {
+      "id": "shot02_hotpot_cheers",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5102,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景喜剧环绕：镜头贴着圆桌外缘做半圈环绕并微微前推，铜锅热气一浪浪扑向镜头，<Picture 1> <Picture 2> <Picture 3> <Picture 4> <Picture 5> 五人高举小白酒杯迎着镜头豪迈碰杯，桌角第一瓶矮胖圆形绿标牛栏山白酒在暖光里转出一圈高光，众人仰头大笑。伴随铜锅咕嘟声与清脆碰杯声，<Picture 2> 兴奋大喊中文：「今天不醉不归！」众人齐声大喊：「干了！」无背景音乐。"
+    },
+    {
+      "id": "shot03_six_bottles",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_yule.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5103,
+      "prompt": "2D 国漫搞笑 Q 版动画，中近景横摇计数：镜头贴桌面高度从左到右轻快横摇，六瓶矮胖圆形绿标牛栏山白酒依次扫入画面并咚咚反光，摇到尽头再轻轻回带，停在脸颊爆红的五人碰杯起哄上——<Picture 1> 眼神转起蚊香圈仍举杯摇晃，<Picture 2> 淡定满酒，<Picture 3> <Picture 4> 拍桌起哄，<Picture 5> 眯眼坏笑，漫画热气与气泡随横摇节奏往上冒。伴随咚咚咚六声落瓶重音与热闹碰杯笑声，冷面搞笑男旁白淡定中文吐槽：「一瓶、两瓶……直到第六瓶圆牛栏山稳稳落地。」无背景音乐。"
+    },
+    {
+      "id": "shot04_yuanye_boast",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5104,
+      "prompt": "2D 国漫搞笑 Q 版动画，近景急推撞脸：镜头先中近景看他一脚踩上木凳，随即短促急推怼到 <Picture 1> 的爆红脸庞，头顶漫画白蒸汽往镜头里喷，他挥舞酒杯疯狂拍胸脯吹牛，红黄速度线跟着急推同步炸开。伴随砰砰拍胸脯声与起哄笑声，<Picture 1> 大舌头豪迈喊出中文：「区区六瓶牛栏山，洒洒水啦！我还能喝！」无背景音乐。"
+    },
+    {
+      "id": "shot05_friends_smirk",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_gaozhiheng.png",
+        "refs/char_yule.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5105,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景快切式摇镜：镜头先锁住 <Picture 1>——眼镜反出白光、稳稳拎瓶倒酒——再短促甩向一旁 <Picture 2> 与 <Picture 3> 挤眉弄眼竖大拇指起哄，最后轻落在眯眼坏笑的 <Picture 4> 嘴角，像酒桌气氛组的视线接力。倒酒哗啦声配坏笑音效，<Picture 1> 淡定中文补刀：「来，原野，感情深一口闷！」无背景音乐。"
+    },
+    {
+      "id": "shot06_walk_out_wind",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5106,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景跟拍转入定格感：镜头跟在五人身后推出「口福居」木门，脚步刚落地便侧移到 <Picture 1> 正面；青蓝色漫画冷风卷落叶迎面抽过，镜头随之短促一顿，<Picture 1> 瞬间灰白石化、豆豆眼与头顶黑线定住，<Picture 2> <Picture 3> <Picture 4> <Picture 5> 仍笑着往画外走，形成动静反差。呼啸冷风配叮一声石化音效，冷面旁白中文说：「推开门那一秒，晚风正式接管了战局。」无背景音乐。"
+    },
+    {
+      "id": "shot07_yuanye_stumble",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5107,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景醉酒主观晃镜：镜头左右大幅晃动并略带俯仰，像被重心拖着走；<Picture 1> 走成夸张 S 型蛇形步，眼里高速旋转黑白蚊香圈，整个人失重前扑——镜头猛地前冲，跟着他张开双臂咚一声死死抱住路边大树，晃动骤停。滑稽晕眩音效配撞树咚响，<Picture 1> 含糊中文哀嚎：「这地……怎么自己在晃啊！」无背景音乐。"
+    },
+    {
+      "id": "shot08_tree_rainbow",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5108,
+      "prompt": "2D 国漫搞笑 Q 版动画，中近景低机位冲击微震：路灯下镜头略仰、贴着树干，<Picture 1> 树袋熊式死死抱树发抖；随着他张嘴，镜头带喜剧高频微震向前顶，绚丽七彩彩虹瀑布与像素马赛克朝镜头喷涌，半透明小灵魂往上飘，大树惊恐抖叶，震动随彩虹强度起伏。伴随滑稽漫画瀑布哗啦声与气泡音效，冷面男旁白一本正经中文吐槽：「下一秒，原野在大树面前，开启了彩虹喷泉模式。」无背景音乐。"
+    },
+    {
+      "id": "shot09_tree_shaking",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5109,
+      "prompt": "2D 国漫搞笑 Q 版动画，特写贴树抖动：镜头几乎贴上树皮与 <Picture 1> 脸颊，细碎高频抖动不歇；宽面条眼泪顺着镜头边缘飙下，树干拟人豆豆眼惊恐发抖、冷汗滑落，树叶在画框里簌簌狂掉，空间又挤又近。伴随树叶沙沙狂响和滑稽哭腔音效，<Picture 1> 虚弱中文哼唧：「树兄……抱紧我，别放手……」无背景音乐。"
+    },
+    {
+      "id": "shot10_yanglin_paparazzi",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yanglin.png",
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5110,
+      "prompt": "2D 国漫搞笑 Q 版动画，中近景偷窥推镜：镜头藏在灌木后侧，先只露 <Picture 1> 半个大头与举高的手机，再鬼祟地一点一点前推；他肩膀憋笑狂耸，手机闪光灯对着后方连爆漫画白光，后景抱树吐彩虹的 <Picture 2> 虚实之间被连拍点亮。音效为清脆密集的手机快门咔嚓咔嚓连拍声，<Picture 1> 压低嗓子憋着笑用中文说：「哈哈哈哈别动！这个角度太绝了！」无背景音乐。"
+    },
+    {
+      "id": "shot11_phone_closeup",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yanglin.png",
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5111,
+      "prompt": "2D 国漫搞笑 Q 版动画，特写直线推进：镜头从 <Picture 1> 手中手机外轮廓干脆推入屏幕内部，九宫格「<Picture 2> 抱树吐彩虹」神图一张张弹入对焦点，「连拍 +99」贴纸闪着高光，像被快门节奏往里吸。伴随对焦哔哔声与发送咻一声，冷面旁白淡定中文吐槽：「杨林用一秒十张的手速，定格了永恒的艺术。」无背景音乐。"
+    },
+    {
+      "id": "shot12_leave_to_ktv",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5112,
+      "prompt": "2D 国漫搞笑 Q 版动画，远景横摇分叉：镜头从左下角挂在树上的 <Picture 1> 起幅，平稳横摇到中后景 <Picture 2> <Picture 3> <Picture 4> <Picture 5> 挥手道别，再顺着他们奔跑的方向继续摇向远处霓虹 KTV 招牌，一静一动被同一条摇镜切开。伴随四人欢笑与轻快跑步脚步声，<Picture 2> 大喊中文：「下一场 KTV 走起！原野你先跟树聊会儿！」无背景音乐。"
+    },
+    {
+      "id": "shot13_ktv_door_open",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5113,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景爆闪急推：镜头对准即将打开的包厢门猛地前冲，门被踹开的瞬间七彩灯球光束炸进画面，<Picture 1> <Picture 2> <Picture 3> <Picture 4> 四人同步弹出浮夸男团 Pose，漫画星芒跟着急推一并爆开。伴随推门砰响与四人起哄口哨欢呼声，冷面旁白中文说：「与此同时，其余四人的夜生活才刚刚开始。」无背景音乐。"
+    },
+    {
+      "id": "shot14_ktv_chaos",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yule.png",
+        "refs/char_limingxing.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5114,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景动感手持乱舞：镜头在霓虹包厢里跟拍式轻晃、忽近忽远，先挤进 <Picture 1> 与 <Picture 2> 抢麦甩头的脸，再甩到闭眼猛摇沙锤的 <Picture 3>，最后仰到站上沙发蹦迪的 <Picture 4>，彩色音符与速度线随手持晃动满屏乱飞。音效为沙锤铃鼓乱响、拍手欢呼与爆笑跑调中文干声大合唱：「朋友一生一起走——！」无背景音乐。"
+    },
+    {
+      "id": "shot15_cutback_tree",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5115,
+      "prompt": "2D 国漫搞笑 Q 版动画，远景锁死冷镜头：三脚架般完全固定、零运镜；空荡夜街路灯下，<Picture 1> 像树懒挂在树干上眼神放空，一片枯叶慢悠悠飘过脑门，远处电线杆豆豆眼乌鸦微微歪头，时间被故意拉慢。极安静的凄凉冷风声、一声乌鸦叫「嘎——嘎——」和 <Picture 1> 微弱打嗝声，无背景音乐。"
+    },
+    {
+      "id": "shot16_gaozhiheng_solo",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_gaozhiheng.png"
+      ],
+      "seed": 5116,
+      "prompt": "2D 国漫搞笑 Q 版动画，近景聚光戏剧推镜：白色聚光灯钉住 <Picture 1>，镜头沿光轴缓慢而坚定地推近，他紧握麦克风闭眼飙高音，青筋与浮夸泪珠被一点点放大，背景星空随推进轻轻闪烁，像假正经演唱会。极其浮夸的干声撕裂高音配全场拍手鼓掌声，<Picture 1> 深情嘶吼中文：「我真的还想再喝五百年——！」无背景音乐。"
+    },
+    {
+      "id": "shot17_mingxing_dance",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_limingxing.png",
+        "refs/char_yule.png"
+      ],
+      "seed": 5117,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景节拍手持横摆：镜头跟着 <Picture 1> 的魔性搓澡舞左右节奏晃动并微微起伏，头顶漫画大星星频闪，荧光棒在画框里甩出残影；旁边 <Picture 2> 拍手笑到前仰后合，动感线条跟着横摆甩进画面。音效为荧光棒挥舞嗖嗖声与拍手爆笑声，<Picture 1> 得意大笑喊中文：「今晚全场消费，由气氛买单！」无背景音乐。"
+    },
+    {
+      "id": "shot18_ktv_big_screen",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yanglin.png",
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png"
+      ],
+      "seed": 5118,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景两段式推镜：镜头先从沙发上 <Picture 1> 得意举手机的中景起，再干脆直线推向包厢巨型电视，直至「<Picture 2> 抱树吐彩虹」投屏照占满画幅；随后略微拉回半步，看见 <Picture 3> <Picture 4> <Picture 5> 笑到翻倒捶桌、眼泪飙飞。伴随清脆叮咚投屏音效和魔性爆笑拍桌声，<Picture 1> 大笑着喊出中文：「来！给咱野哥点一首《大树之恋》！」无背景音乐。"
+    },
+    {
+      "id": "shot19_dawn_aftermath",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5119,
+      "prompt": "2D 国漫搞笑 Q 版动画，远景清晨缓拉：粉橙微光里镜头平稳缓慢拉远，<Picture 1> <Picture 2> <Picture 3> <Picture 4> 四人勾肩搭背走出 KTV 大门，<Picture 4> 晃手机的动作越来越小，街景与天空逐渐纳入画框，收成余韵结尾。伴随清晨清脆鸟鸣与轻松脚步笑谈声，冷面旁白中文说：「那一晚终于结束了，但真正的传说才刚诞生。」无背景音乐。"
+    },
+    {
+      "id": "shot20_months_later",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5120,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景平静横移：明亮阳光下镜头匀速横移扫过户外餐桌，衣着整洁的五人喝奶茶闲聊，<Picture 1> 岁月静好微笑被慢慢带入画面中心，旁边是 <Picture 2> <Picture 3> <Picture 4> <Picture 5>，运镜克制稳定，像日常 breather，危险感只藏在节奏里。伴随户外轻柔微风、奶茶吸管轻响与日常轻松笑声，冷面旁白悠然中文说：「从那以后，每次兄弟聚会，只要聊到去哪吃饭……」无背景音乐。"
+    },
+    {
+      "id": "shot21_mention_koufuju",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yule.png"
+      ],
+      "seed": 5121,
+      "prompt": "2D 国漫搞笑 Q 版动画，近景悬疑急推：镜头从轻松中景突然加速推到 <Picture 1> 脸部特写，他歪头装天真、嘴角上扬、眼角小红星与背后紫色小恶魔气泡被急推放大，环境光仿佛一暗。环境瞬间安静配一声夸张漫画悬疑噔音效，<Picture 1> 憋着笑用中文发问：「哎，今晚要不……去口福居？」无背景音乐。"
+    },
+    {
+      "id": "shot22_koufuju_ptsd",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5122,
+      "prompt": "2D 国漫搞笑 Q 版动画，近景地震式手持狂震：镜头死死钉在 <Picture 1> 脸上剧烈震动，瞳孔骤缩、双手抱头狂摇尖叫；黑白漫画闪电与六瓶牛栏山、大树彩虹虚影在震动中高频闪回，像心理地震把背景撕开。轰隆一声雷劈音效接尖锐耳鸣，<Picture 1> 彻底破防惨叫中文：「别说了！一提口福居我胃都在摇晃！」无背景音乐。"
+    },
+    {
+      "id": "shot23_four_phones_up",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png",
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5123,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景齐刷刷横摇点名：镜头沿四人一字排开轻快横摇，<Picture 1> <Picture 2> <Picture 3> <Picture 4> 神同步掏出手机举向镜头，四块「<Picture 5> 抱树吐彩虹」屏幕依次扫入画框，月牙眼坏笑像阅兵式对切。咔嚓咔嚓四声整齐亮手机音效配四人齐声偷笑，<Picture 4> 中文补刀：「野哥，树还在等你呢！」无背景音乐。"
+    },
+    {
+      "id": "shot24_outro_freeze",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5124,
+      "prompt": "2D 国漫搞笑 Q 版动画，远景追拍再拉远定格：镜头先侧向跟拍满脸黑线的 <Picture 1> 张牙舞爪追赶 <Picture 2> <Picture 3> <Picture 4> <Picture 5>，漫画烟尘星芒飞溅；随即欢快拉远成街头全景，动作在最高潮被咚地定住，定格成欢乐喜剧大结局封面。热闹街头追逐脚步与爆笑声接咚一声清脆敲锣定格音效，冷面旁白中文收尾：「致敬口福居，致敬六瓶圆牛栏山。」无背景音乐。"
+    }
+  ]
+}

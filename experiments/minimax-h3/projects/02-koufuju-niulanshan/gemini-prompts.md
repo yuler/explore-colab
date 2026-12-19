@@ -99,3 +99,28 @@ python3 experiments/minimax-h3/run_job.py experiments/minimax-h3/projects/02-kou
 # 2. 本地拼接 6 镜高光试水成片（默认带 0.35s 音画转场，可加 --bgm 统一配乐）
 python3 experiments/minimax-h3/stitch.py experiments/minimax-h3/projects/02-koufuju-niulanshan/job.pilot.json outputs/minimax-h3/<run_id>
 ```
+
+---
+
+## Ref2VA 试水（角色参考 → 视频，不依赖首帧 `shot*.png`）
+
+与上方 I2V 试水并行：用已就位的 `refs/char_yuanye.png` / `refs/char_yanglin.png`，按 `job.ref2va-pilot.json` 跑 3 镜（冲向树 / 杨林偷拍 / 彩虹双人），验证 H3 Ref2VA 角色锁与搞笑叙事。不替换 I2V 管线；满意后再考虑把简单版其余高光镜扩成 Ref2VA。
+
+```bash
+python3 experiments/minimax-h3/run_job.py experiments/minimax-h3/projects/02-koufuju-niulanshan/job.ref2va-pilot.json
+```
+
+### 2026-12-18 首跑记录
+
+| 项            | 值                                                                 |
+| ------------- | ------------------------------------------------------------------ |
+| run_id        | `20261218-212040`                                                  |
+| 输出目录      | `outputs/minimax-h3/20261218-212040/`                              |
+| GPU           | L4（`int8_convrot` + `ref2v_turbo_4step`）                         |
+| 墙钟 / CU     | `906.4s` / **`0.44 CU`**（`388.38 → 387.94`，会话已 `stop`）       |
+| 产物          | `r2v_01_run_to_tree.mp4`、`r2v_02_yanglin_sneak.mp4`、`r2v_03_rainbow_burst.mp4` |
+| 单镜渲染耗时  | `189.1s` / `57.1s` / `78.9s`                                       |
+
+**过关门槛（中等，待人工看片）**：人设/穿搭稳定、关键动作成立、台词可辨、画风不崩。未过则看片后再定（换 seed / 小改提词 / 回退 I2V），不预设失败分支。
+
+**观感**：_（待填）_

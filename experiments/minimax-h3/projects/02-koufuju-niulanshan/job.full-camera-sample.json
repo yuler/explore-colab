@@ -1,0 +1,57 @@
+{
+  "gpu": "A100,L4,G4",
+  "session": "h3-koufuju-cam-sample",
+  "defaults": {
+    "width": 960,
+    "height": 544,
+    "length": 124,
+    "steps": 4,
+    "fps": 24.0,
+    "ref_image_size": "match"
+  },
+  "shots": [
+    {
+      "id": "shot01_koufuju_gate",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png",
+        "refs/char_yule.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_limingxing.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5101,
+      "prompt": "2D 国漫搞笑 Q 版动画，远景仰拍开场：镜头先钉住红底金字「口福居」灯箱招牌，再沿招牌轴线缓慢向前推进并略微下压，五位 Q 版男生从画面深处一字排开大步走出——<Picture 1> 亮橙卫衣、<Picture 2> 藏青夹克、<Picture 3> 黑框眼镜、<Picture 4> 亮黄外套、<Picture 5> 浅灰牛仔，衣角被夜风掀起、金色漫画闪光与速度线随步伐节奏一闪一闪，气势像动作大片片头。伴随冬夜街头微风与整齐迈步音效，冷面搞笑男旁白中文说：「那年冬天，五个年轻人以为这只是一顿普通晚饭。」无背景音乐。"
+    },
+    {
+      "id": "shot08_tree_rainbow",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5108,
+      "prompt": "2D 国漫搞笑 Q 版动画，中近景低机位冲击微震：路灯下镜头略仰、贴着树干，<Picture 1> 树袋熊式死死抱树发抖；随着他张嘴，镜头带喜剧高频微震向前顶，绚丽七彩彩虹瀑布与像素马赛克朝镜头喷涌，半透明小灵魂往上飘，大树惊恐抖叶，震动随彩虹强度起伏。伴随滑稽漫画瀑布哗啦声与气泡音效，冷面男旁白一本正经中文吐槽：「下一秒，原野在大树面前，开启了彩虹喷泉模式。」无背景音乐。"
+    },
+    {
+      "id": "shot14_ktv_chaos",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yule.png",
+        "refs/char_limingxing.png",
+        "refs/char_gaozhiheng.png",
+        "refs/char_yanglin.png"
+      ],
+      "seed": 5114,
+      "prompt": "2D 国漫搞笑 Q 版动画，中景动感手持乱舞：镜头在霓虹包厢里跟拍式轻晃、忽近忽远，先挤进 <Picture 1> 与 <Picture 2> 抢麦甩头的脸，再甩到闭眼猛摇沙锤的 <Picture 3>，最后仰到站上沙发蹦迪的 <Picture 4>，彩色音符与速度线随手持晃动满屏乱飞。音效为沙锤铃鼓乱响、拍手欢呼与爆笑跑调中文干声大合唱：「朋友一生一起走——！」无背景音乐。"
+    },
+    {
+      "id": "shot22_koufuju_ptsd",
+      "mode": "ref2va",
+      "ref_images": [
+        "refs/char_yuanye.png"
+      ],
+      "seed": 5122,
+      "prompt": "2D 国漫搞笑 Q 版动画，近景地震式手持狂震：镜头死死钉在 <Picture 1> 脸上剧烈震动，瞳孔骤缩、双手抱头狂摇尖叫；黑白漫画闪电与六瓶牛栏山、大树彩虹虚影在震动中高频闪回，像心理地震把背景撕开。轰隆一声雷劈音效接尖锐耳鸣，<Picture 1> 彻底破防惨叫中文：「别说了！一提口福居我胃都在摇晃！」无背景音乐。"
+    }
+  ]
+}
